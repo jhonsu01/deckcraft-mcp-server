@@ -1,0 +1,117 @@
+{
+  "manifest_version": "0.3",
+  "name": "deckcraft-mcp-server",
+  "version": "1.0.0",
+  "display_name": "DeckCraft Bridge",
+  "description": "Create, edit and convert presentations with the DeckCraft app installed on Windows, macOS or Linux: slides with bullets, pictures, charts, tables and notes, themes, transitions, PowerPoint pptx, pdf and slide images. Not affiliated with DeckCraft or Storytold.",
+  "long_description": "Make slide decks with the DeckCraft you already have installed on Windows, macOS or Linux (tested with 0.6.1 on Windows 11), the open-source, PowerPoint-class presentation app.\n\n- **Create** presentations from a list of slides: title, subtitle, bullets with levels in one or two columns, pictures (kept in proportion), charts, tables, shapes and text boxes, speaker notes, backgrounds (text turns white on dark ones), transitions and bullet animations; or from a plain outline.\n- **Design** with 8 themes, colour and font schemes, widescreen or 4:3 slides, slide numbers and footers.\n- **Edit** existing PowerPoint files: find and replace (titles, text, table cells), add and delete slides, notes, themes and transitions.\n- **Export** to PowerPoint pptx, pdf (slides, notes pages, handouts), png / jpeg per slide, deckcraft and outlines; every result returns pictures of the slides to check them.\n- **Advanced**: run any of DeckCraft's 226 engine commands and open decks in the DeckCraft app.\n\nThe connector drives DeckCraft's own headless engine (deckcraft-cli). Everything runs locally with no network access; originals are only read and files are never overwritten unless you ask. DeckCraft is an open-source project by Storytold; this connector is not affiliated with or endorsed by them.",
+  "author": {
+    "name": "Jhon Supelano",
+    "url": "https://github.com/jhonsu01"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jhonsu01/deckcraft-mcp-server.git"
+  },
+  "homepage": "https://github.com/jhonsu01/deckcraft-mcp-server",
+  "support": "https://github.com/jhonsu01/deckcraft-mcp-server/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/bundle.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/bundle.cjs"
+      ],
+      "env": {
+        "DECKCRAFT_DIR": "${user_config.deckcraft_dir}",
+        "DECKCRAFT_CLI": "${user_config.deckcraft_cli}",
+        "DECKCRAFT_CONTROL_PORT": "${user_config.control_port}"
+      }
+    }
+  },
+  "user_config": {
+    "deckcraft_dir": {
+      "type": "directory",
+      "title": "DeckCraft folder",
+      "description": "Install folder of DeckCraft (or DeckCraft.app on macOS). Leave empty to auto-detect: C:\\Program Files\\DeckCraft, /Applications/DeckCraft.app, /usr/bin, /opt/deckcraft or PATH.",
+      "required": false
+    },
+    "deckcraft_cli": {
+      "type": "file",
+      "title": "deckcraft-cli executable (optional)",
+      "description": "Only if it is somewhere else, e.g. where you unzipped the deckcraft-cli zip on macOS.",
+      "required": false
+    },
+    "control_port": {
+      "type": "string",
+      "title": "DeckCraft control port (optional)",
+      "description": "Port used to drive the DeckCraft app (open_in_deckcraft, run_deckcraft_commands live). Default 7990.",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "create_presentation",
+      "description": "Build a deck from slides: bullets, pictures, charts, tables, notes, themes"
+    },
+    {
+      "name": "edit_presentation",
+      "description": "Find and replace, add or delete slides, notes and themes in pptx files"
+    },
+    {
+      "name": "convert_presentation",
+      "description": "Convert to pptx, pdf (slides, notes, handouts), png / jpeg or outline"
+    },
+    {
+      "name": "get_presentation_info",
+      "description": "Slides, shapes, text, tables, charts, notes, spelling and accessibility"
+    },
+    {
+      "name": "render_slides",
+      "description": "Pictures of slides, optionally saved as PNG"
+    },
+    {
+      "name": "list_deckcraft_catalog",
+      "description": "Engine commands, themes, layouts, shapes, transitions and animations"
+    },
+    {
+      "name": "run_deckcraft_commands",
+      "description": "Run any DeckCraft engine command, headless or in the live app"
+    },
+    {
+      "name": "open_in_deckcraft",
+      "description": "Open presentations in the DeckCraft app"
+    },
+    {
+      "name": "get_deckcraft_status",
+      "description": "Check the DeckCraft installation, version and commands"
+    }
+  ],
+  "keywords": [
+    "deckcraft",
+    "powerpoint",
+    "pptx",
+    "presentation",
+    "slides",
+    "deck",
+    "charts",
+    "pdf",
+    "themes",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "license": "Apache-2.0"
+}

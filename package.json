@@ -1,0 +1,71 @@
+{
+  "name": "deckcraft-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for DeckCraft: slides with bullets, pictures, charts, tables and notes, themes, transitions, PowerPoint pptx, pdf and slide images, with DeckCraft's own engine, from Claude (Windows, macOS, Linux).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "deckcraft-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "tsc && node scripts/bundle.mjs",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs",
+    "pack:mcpb": "npm run build && npx -y @anthropic-ai/mcpb pack . deckcraft-mcp-server.mcpb",
+    "pack:codex": "npm run build && node scripts/pack-codex.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "deckcraft",
+    "powerpoint",
+    "pptx",
+    "presentation",
+    "slides",
+    "deck",
+    "charts",
+    "pdf",
+    "themes",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "author": "Jhon Supelano (https://github.com/jhonsu01)",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jhonsu01/deckcraft-mcp-server.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "os": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.3"
+  },
+  "codex": {
+    "shortDescription": "Create, edit and convert slide decks with your local DeckCraft",
+    "category": "Productivity",
+    "brandColor": "#F26B1D",
+    "defaultPrompt": [
+      "Make a 6-slide pitch deck with a chart and a table as PPTX and PDF",
+      "Replace the company name in these presentations and add slide numbers",
+      "Export this deck as notes pages PDF and one PNG per slide"
+    ]
+  }
+}
