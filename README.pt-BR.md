@@ -94,7 +94,7 @@ As coordenadas são **pontos** do slide (um 16:9 mede 960 × 540 pt); imagem, gr
 
 ## Requisitos
 
-- **DeckCraft** com `deckcraft-cli` (testado com **0.6.1**); veja [Plataformas](#plataformas)
+- **DeckCraft** com `deckcraft-cli` (testado com **0.20.0**); veja [Plataformas](#plataformas)
 - Node.js ≥ 20 (incluído no Claude Desktop para instalações `.mcpb`)
 
 ## Instalação
@@ -173,7 +173,7 @@ npm run pack:codex  # zip do plugin para Codex / DeepSeek Harness
 Teste de Linux no Docker (descompacte antes `deckcraft-<versão>-linux-x86_64.tar.gz`):
 
 ```bash
-docker run --rm -v "$PWD:/work:ro" -v "/caminho/para/deckcraft-0.6.1-linux-x86_64:/opt/deckcraft:ro" -e DECKCRAFT_DIR=/opt/deckcraft -w /work node:22-bookworm bash -c "apt-get update && apt-get install -y libxkbcommon0 libvulkan1 libegl1 mesa-vulkan-drivers libasound2 fontconfig && node scripts/e2e.mjs"
+docker run --rm -v "$PWD:/work:ro" -v "/caminho/para/deckcraft-0.20.0-linux-x86_64:/opt/deckcraft:ro" -e DECKCRAFT_DIR=/opt/deckcraft -w /work node:22-bookworm bash -c "apt-get update && apt-get install -y libxkbcommon0 libvulkan1 libegl1 mesa-vulkan-drivers libasound2 fontconfig && node scripts/e2e.mjs"
 ```
 
 ## Licença

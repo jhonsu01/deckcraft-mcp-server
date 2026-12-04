@@ -94,7 +94,7 @@ Koordinaten sind **Punkte** auf der Folie (eine 16:9-Folie ist 960 × 540 pt); e
 
 ## Voraussetzungen
 
-- **DeckCraft** mit `deckcraft-cli` (getestet mit **0.6.1**); siehe [Plattformen](#plattformen)
+- **DeckCraft** mit `deckcraft-cli` (getestet mit **0.20.0**); siehe [Plattformen](#plattformen)
 - Node.js ≥ 20 (bei `.mcpb`-Installationen in Claude Desktop enthalten)
 
 ## Installation
@@ -173,7 +173,7 @@ npm run pack:codex  # Plugin-Zip für Codex / DeepSeek Harness
 Linux-Test in Docker (zuerst `deckcraft-<version>-linux-x86_64.tar.gz` entpacken):
 
 ```bash
-docker run --rm -v "$PWD:/work:ro" -v "/pfad/zu/deckcraft-0.6.1-linux-x86_64:/opt/deckcraft:ro" -e DECKCRAFT_DIR=/opt/deckcraft -w /work node:22-bookworm bash -c "apt-get update && apt-get install -y libxkbcommon0 libvulkan1 libegl1 mesa-vulkan-drivers libasound2 fontconfig && node scripts/e2e.mjs"
+docker run --rm -v "$PWD:/work:ro" -v "/pfad/zu/deckcraft-0.20.0-linux-x86_64:/opt/deckcraft:ro" -e DECKCRAFT_DIR=/opt/deckcraft -w /work node:22-bookworm bash -c "apt-get update && apt-get install -y libxkbcommon0 libvulkan1 libegl1 mesa-vulkan-drivers libasound2 fontconfig && node scripts/e2e.mjs"
 ```
 
 ## Lizenz

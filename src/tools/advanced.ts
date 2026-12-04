@@ -20,9 +20,27 @@ interface CommandDef {
 }
 
 let commandCache: CommandDef[] | undefined;
-/** Every engine command (`deckcraft-cli commands`, JSON). */
+/**
+ * `deckcraft-cli commands`: a JSON array up to 0.19, one line per command from 0.20 on
+ * (`id — Label: {params} → answer`, or `id — Label` without parameters).
+ */
+export function parseCommands(out: string): CommandDef[] {
+  const text = out.trim();
+  if (text.startsWith('[')) return JSON.parse(text) as CommandDef[];
+  const list: CommandDef[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^(\S+)\s+—\s+(.*)$/.exec(line.trim());
+    if (!m) continue;
+    // the label ends at ": " (parameters follow) or " → " (only an answer follows)
+    const p = /^(.*?)(?::\s+(.*)|\s+(→.*))?$/.exec(m[2])!;
+    list.push({ id: m[1], label: p[1].trim(), params: (p[2] ?? p[3] ?? '').trim() || null });
+  }
+  return list;
+}
+
+/** Every engine command. */
 async function engineCommands(): Promise<CommandDef[]> {
-  if (!commandCache) commandCache = JSON.parse(await runCli(['commands'])) as CommandDef[];
+  if (!commandCache) commandCache = parseCommands(await runCli(['commands']));
   return commandCache;
 }
 

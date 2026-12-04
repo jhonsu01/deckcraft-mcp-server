@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1] - 2026-12-04
+### Fixed
+- `get_deckcraft_status` and `list_deckcraft_catalog kind=commands` work with DeckCraft 0.20, whose
+  `deckcraft-cli commands` lists one command per line instead of JSON (the status failed with "is not valid JSON").
+  Both formats are read.
+### Verified
+- DeckCraft 0.20.0 on Windows 11: 28/28 end-to-end checks plus the live check; 16 unit tests.
+
 ## [1.0.0] - 2026-10-14
 ### Added
 - First release: 9 tools over DeckCraft's headless engine (`deckcraft-cli mcp`) for Windows, macOS and Linux:

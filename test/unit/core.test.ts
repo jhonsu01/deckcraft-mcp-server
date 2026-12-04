@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { cleanEnv, connectorDir, resolveInstall, resolveInt } from '../../src/config.js';
 import { resolveOutputPath, sameFile } from '../../src/paths.js';
-import { substitute } from '../../src/tools/advanced.js';
+import { parseCommands, substitute } from '../../src/tools/advanced.js';
 import { collectInputs, nameStem, parsePages } from '../../src/tools/common.js';
 import { fitBox, imageSize } from '../../src/images.js';
 import { isDark, slideSchema } from '../../src/tools/presentations.js';
@@ -101,5 +101,23 @@ describe('slides', () => {
     expect(imageSize(join(dir, 'c.jpg'))).toEqual({ width: 300, height: 150 });
     expect(fitBox([0, 0, 100, 100], { width: 400, height: 200 })).toEqual([0, 25, 100, 50]);
     expect(fitBox([10, 10, 50, 50])).toEqual([10, 10, 50, 50]);
+  });
+});
+
+describe('engine command list', () => {
+  it('reads the 0.20 text listing and the older JSON one', () => {
+    const text = [
+      'file.new — New Presentation: {theme?: name, template?: starter name, size?: [w,h] pt, blank?: bool}',
+      'file.templates — Starter Templates → [{name, summary, theme, slides}]',
+      'file.open — Open…: {path}',
+      'edit.undo — Undo',
+    ].join('\r\n');
+    expect(parseCommands(text)).toEqual([
+      { id: 'file.new', label: 'New Presentation', params: '{theme?: name, template?: starter name, size?: [w,h] pt, blank?: bool}' },
+      { id: 'file.templates', label: 'Starter Templates', params: '→ [{name, summary, theme, slides}]' },
+      { id: 'file.open', label: 'Open…', params: '{path}' },
+      { id: 'edit.undo', label: 'Undo', params: null },
+    ]);
+    expect(parseCommands('[{"id":"a.b","label":"A"}]')).toEqual([{ id: 'a.b', label: 'A' }]);
   });
 });
