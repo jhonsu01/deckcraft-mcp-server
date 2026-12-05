@@ -1,6 +1,6 @@
 {
   "name": "deckcraft-mcp-server",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP server for DeckCraft: slides with bullets, pictures, charts, tables and notes, themes, transitions, PowerPoint pptx, pdf and slide images, with DeckCraft's own engine, from Claude (Windows, macOS, Linux).",
   "type": "module",
   "main": "dist/index.js",

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.2] - 2026-12-05
+### Fixed
+- `DECKCRAFT_DIR` naming a folder called like the app (e.g. `D:\Tools\DeckCraft`) was taken for the macOS executable and
+  the folder above it was searched, so `deckcraft-cli` was not found. Now that only happens when the folder does not
+  hold the CLI.
+### Added
+- DeckCraft is also found in `C:\Program Files\ArtCraft\DeckCraft`, where the ArtCraft Launcher installs the Craft apps.
+### Verified
+- Windows 11: unit tests (new install-detection tests fail on 1.0.1) and every end-to-end check pass.
+
 ## [1.0.1] - 2026-12-04
 ### Fixed
 - `get_deckcraft_status` and `list_deckcraft_catalog kind=commands` work with DeckCraft 0.20, whose

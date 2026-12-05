@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.3",
   "name": "deckcraft-mcp-server",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "display_name": "DeckCraft Bridge",
   "description": "Create, edit and convert presentations with the DeckCraft app installed on Windows, macOS or Linux: slides with bullets, pictures, charts, tables and notes, themes, transitions, PowerPoint pptx, pdf and slide images. Not affiliated with DeckCraft or Storytold.",
   "long_description": "Make slide decks with the DeckCraft you already have installed on Windows, macOS or Linux (tested with 0.20.0 on Windows 11), the open-source, PowerPoint-class presentation app.\n\n- **Create** presentations from a list of slides: title, subtitle, bullets with levels in one or two columns, pictures (kept in proportion), charts, tables, shapes and text boxes, speaker notes, backgrounds (text turns white on dark ones), transitions and bullet animations; or from a plain outline.\n- **Design** with 8 themes, colour and font schemes, widescreen or 4:3 slides, slide numbers and footers.\n- **Edit** existing PowerPoint files: find and replace (titles, text, table cells), add and delete slides, notes, themes and transitions.\n- **Export** to PowerPoint pptx, pdf (slides, notes pages, handouts), png / jpeg per slide, deckcraft and outlines; every result returns pictures of the slides to check them.\n- **Advanced**: run any of DeckCraft's 226 engine commands and open decks in the DeckCraft app.\n\nThe connector drives DeckCraft's own headless engine (deckcraft-cli). Everything runs locally with no network access; originals are only read and files are never overwritten unless you ask. DeckCraft is an open-source project by Storytold; this connector is not affiliated with or endorsed by them.",
